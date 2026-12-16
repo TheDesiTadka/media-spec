@@ -106,6 +106,43 @@
         "requests_per_minute": 60,
         "max_concurrent_requests": 4
       },
+      "pagination": {
+        "mode": "page_number",
+        "start_page": 1,
+        "page_size": 24,
+        "page_param": "page",
+        "next_page_selector": "a.next.page-numbers",
+        "supports_infinite_scroll": true
+      },
+      "search_config": {
+        "method": "GET",
+        "query_encoding": "form_url",
+        "min_query_length": 2,
+        "search_page_template": "/page/{page}/?s={query}",
+        "sort_options": [
+          { "id": "latest", "label": "Latest", "param_value": "latest" },
+          { "id": "views", "label": "Most Viewed", "param_value": "views" }
+        ]
+      },
+      "presentation": {
+        "orientation": "landscape",
+        "poster_aspect_ratio": "16:9",
+        "poster_size": "medium",
+        "featured_in_hero": true
+      },
+      "playback_config": {
+        "supports_quality_switch": true,
+        "supports_format_switch": true,
+        "default_quality": "720p",
+        "preferred_formats": ["hls", "progressive_mp4"],
+        "requires_referer": true,
+        "requires_origin": false
+      },
+      "download_config": {
+        "enabled": true,
+        "supported_download_types": ["direct_http", "hls_offline"],
+        "preferred_format": "mp4"
+      },
       "content_policy": {
         "rights_status": "Partner-authorized public catalog",
         "provider_terms_url": "https://portal-a.example.org/terms",

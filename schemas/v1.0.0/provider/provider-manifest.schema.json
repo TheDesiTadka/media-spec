@@ -126,6 +126,134 @@
         "disclaimer": { "type": ["string", "null"], "maxLength": 1000 }
       }
     },
+    "pagination": {
+      "type": "object",
+      "description": "Per-provider pagination and infinite scroll configuration.",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["page_number", "cursor", "offset", "none"],
+          "default": "page_number"
+        },
+        "start_page": { "type": "integer", "minimum": 0, "default": 1 },
+        "page_size": { "type": "integer", "minimum": 1, "maximum": 500, "default": 20 },
+        "page_param": { "type": "string", "maxLength": 64, "default": "page" },
+        "next_page_selector": { "type": ["string", "null"], "maxLength": 300 },
+        "supports_infinite_scroll": { "type": "boolean", "default": true }
+      }
+    },
+    "search_config": {
+      "type": "object",
+      "description": "Per-provider search criteria, query encoding, and searched-content navigation.",
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST"], "default": "GET" },
+        "query_encoding": {
+          "type": "string",
+          "enum": ["form_url", "path_slug", "raw"],
+          "default": "form_url"
+        },
+        "min_query_length": { "type": "integer", "minimum": 1, "default": 1 },
+        "search_page_template": { "type": ["string", "null"], "maxLength": 300 },
+        "sort_options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "param_value"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+              "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "param_value": { "type": "string", "maxLength": 64 }
+            }
+          }
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "type"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+              "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "type": { "type": "string", "enum": ["select", "toggle"] },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "label"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+                    "label": { "type": "string", "minLength": 1, "maxLength": 64 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "description": "Per-provider visual layout hints (poster size, aspect ratio, orientation, hero eligibility).",
+      "additionalProperties": false,
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "enum": ["landscape", "portrait", "square"],
+          "default": "landscape"
+        },
+        "poster_aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "4:3", "2:3", "3:4", "1:1"],
+          "default": "16:9"
+        },
+        "poster_size": {
+          "type": "string",
+          "enum": ["compact", "medium", "large"],
+          "default": "medium"
+        },
+        "featured_in_hero": { "type": "boolean", "default": true }
+      }
+    },
+    "playback_config": {
+      "type": "object",
+      "description": "Per-provider playback resolution, format switching, and header requirements.",
+      "additionalProperties": false,
+      "properties": {
+        "supports_quality_switch": { "type": "boolean", "default": true },
+        "supports_format_switch": { "type": "boolean", "default": false },
+        "default_quality": { "type": "string", "maxLength": 32, "default": "auto" },
+        "preferred_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["hls", "dash", "progressive_mp4", "webm", "audio", "embedded_web"]
+          }
+        },
+        "requires_referer": { "type": "boolean", "default": false },
+        "requires_origin": { "type": "boolean", "default": false }
+      }
+    },
+    "download_config": {
+      "type": "object",
+      "description": "Per-provider download support, allowed transfer types, and output format hints.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "supported_download_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["direct_http", "hls_offline", "dash_offline"]
+          }
+        },
+        "preferred_format": { "type": "string", "maxLength": 16, "default": "mp4" }
+      }
+    },
     "extensions": {
       "$ref": "../common/primitives.schema.json#/$defs/extensions"
     }

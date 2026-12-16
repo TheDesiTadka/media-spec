@@ -20,6 +20,44 @@ This guide is a complete technical handoff for any developer building a **mobile
 
 ---
 
+## 2. Single-Category Screen UX & Data Flow (e.g., Loading One Category on a Screen)
+
+When a client opens a single category screen (for example, `desi_panu` or any selected category from `manifest.categories`), the recommended streaming app flow is:
+
+1. **Hero / Featured Section (Top)**:
+   - Displays featured items collected from providers in that category where `provider.presentation.featured_in_hero == true`.
+   - Renders high-resolution backdrop/thumbnail (`thumbnail_url` / `poster_url`) with quick **Play** and **Details** actions.
+2. **Horizontal Site Selector Bar (Below Hero)**:
+   - Renders a horizontal scrollable row of site buttons: `[All]` + one button per enabled provider in `category.provider_ids` (e.g., `provider.name` + `provider.icon_url`).
+3. **Parallel All-Site Loading (`[All]` Selected)**:
+   - Launches concurrent `getHomeFeed(page = start_page)` requests across **all** providers in that category in parallel (bounded concurrency, e.g. 4–6 workers, per-provider timeout `15000ms`).
+   - Streams items into the UI grid **as soon as each provider responds** (progressive rendering — never wait for the slowest site).
+4. **Specific Site Selection (Clicking Any Site Button)**:
+   - Switches the feed to that single provider (`getHomeFeed` / `getCategoryFeed`) using that provider's own `presentation` (`orientation`, `poster_aspect_ratio`, `poster_size`), `pagination` (`mode`, `start_page`, `supports_infinite_scroll`), and `search_config`.
+   - Scrolling to the bottom triggers **Infinite Scroll** by requesting `page + 1` (or `next_cursor`) whenever `pagination.has_next_page == true`.
+5. **Item Click -> Details & Playback**:
+   - **Details Screen**: Calls `getDetails()` to display full title, description, tags, duration, related items (`getRelatedContent()`), quality/format switches, and download button (when authorized).
+   - **Player Screen**: Calls `getPlayableMedia()` to resolve `MediaSource[]`, applies `playback_config` (`requires_referer`, `requires_origin`, `default_quality`), and starts playback with live quality/format switching.
+
+---
+
+## 3. Per-Provider Configuration Library (Handling Heterogeneous Sites)
+
+Because every site differs in how content is fetched, paginated, searched, rendered, and played, `provider-manifest.schema.json` provides dedicated per-provider configuration blocks:
+
+| Block | Purpose & What Differs Per Provider |
+| :--- | :--- |
+| `adapter` & `plugin_id` | Content grabbing mechanism (`html_selector`, `json_api`, `wordpress_rest`, `rss`, `embedded_player`, `plugin`). |
+| `navigation` & `api_config` | Site-specific URL templates (`home`, `search`, `page`, `categories`, `category_page`) or REST endpoints + custom headers. |
+| `selectors` | Site-specific CSS selectors for listing cards, thumbnails (`thumbnail_attr`), detail pages, player embeds, and related items. |
+| `pagination` | `mode` (`page_number`, `cursor`, `offset`, `none`), `start_page` (`0` or `1`), `page_size`, `page_param`, `next_page_selector`, and `supports_infinite_scroll`. |
+| `search_config` | `method` (`GET`/`POST`), `query_encoding` (`form_url`, `path_slug`, `raw`), `min_query_length`, `search_page_template`, `sort_options`, and `filters`. |
+| `presentation` | `orientation` (`landscape`, `portrait`, `square`), `poster_aspect_ratio` (`16:9`, `4:3`, `2:3`, `3:4`, `1:1`), `poster_size` (`compact`, `medium`, `large`), and `featured_in_hero`. |
+| `playback_config` | `supports_quality_switch`, `supports_format_switch`, `default_quality`, `preferred_formats`, `requires_referer`, `requires_origin`. |
+| `download_config` | `enabled`, `supported_download_types` (`direct_http`, `hls_offline`, `dash_offline`), `preferred_format`. |
+
+---
+
 ## 2. High-Level App Architecture
 
 Your application should implement 5 cleanly separated layers:
