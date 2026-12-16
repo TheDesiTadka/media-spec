@@ -1,0 +1,15 @@
+{
+  "id": "example-cdn-resolver",
+  "name": "Example Authorized CDN Resolver",
+  "version": "1.0.0",
+  "kind": "source_resolver",
+  "min_spec_version": "1.0.0",
+  "runtime": "wasm",
+  "entry_point": "resolve_media_source",
+  "supported_domains": ["cdn.example.org", "media.example.org"],
+  "permissions": ["network_domain_scoped", "metadata_read"],
+  "lifecycle_hooks": ["on_register", "can_handle", "resolve", "on_unload"],
+  "integrity": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

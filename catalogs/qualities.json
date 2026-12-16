@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "taxonomy_type": "quality",
+  "namespace": "ums.core",
+  "entries": [
+    { "id": "auto", "label": "Auto (Adaptive)", "description": "Client-selected adaptive bitrate." },
+    { "id": "2160p", "label": "4K Ultra HD (2160p)", "aliases": ["4k", "uhd"] },
+    { "id": "1080p", "label": "Full HD (1080p)", "aliases": ["fhd"] },
+    { "id": "720p", "label": "HD (720p)", "aliases": ["hd"] },
+    { "id": "480p", "label": "SD (480p)", "aliases": ["sd"] },
+    { "id": "360p", "label": "Low (360p)" },
+    { "id": "240p", "label": "Data Saver (240p)" }
+  ]
+}

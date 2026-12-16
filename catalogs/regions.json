@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "taxonomy_type": "region",
+  "namespace": "ums.core",
+  "entries": [
+    { "id": "GLOBAL", "label": "Global", "localized_labels": { "en": "Global" }, "aliases": ["WW"] },
+    { "id": "IN", "label": "India", "localized_labels": { "en": "India", "hi": "भारत" } },
+    { "id": "US", "label": "United States", "localized_labels": { "en": "United States" } },
+    { "id": "GB", "label": "United Kingdom", "localized_labels": { "en": "United Kingdom" }, "aliases": ["UK"] },
+    { "id": "JP", "label": "Japan", "localized_labels": { "en": "Japan" } },
+    { "id": "KR", "label": "South Korea", "localized_labels": { "en": "South Korea" } },
+    { "id": "EU", "label": "European Union", "localized_labels": { "en": "European Union" } }
+  ]
+}

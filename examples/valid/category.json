@@ -1,0 +1,11 @@
+{
+  "id": "documentary",
+  "name": "Documentaries",
+  "localized_names": { "en": "Documentaries", "hi": "वृत्तचित्र" },
+  "description": "Educational and non-fiction films.",
+  "parent_id": null,
+  "url": "https://archive.example.org/category/documentary",
+  "sort_order": 1,
+  "enabled": true,
+  "provider_ids": ["open_cinema_archive"]
+}

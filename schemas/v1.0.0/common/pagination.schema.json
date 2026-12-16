@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/common/pagination.schema.json",
+  "title": "UMS Pagination",
+  "description": "Normalized page-based and cursor-based pagination metadata.",
+  "type": "object",
+  "required": ["page", "has_next_page"],
+  "additionalProperties": false,
+  "properties": {
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based current page index."
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Number of items requested or returned per page."
+    },
+    "has_next_page": {
+      "type": "boolean",
+      "description": "Whether additional pages are available."
+    },
+    "total_pages": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Optional total number of pages if known."
+    },
+    "total_items": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optional total number of items if known."
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "Optional opaque cursor for cursor-based pagination."
+    }
+  }
+}

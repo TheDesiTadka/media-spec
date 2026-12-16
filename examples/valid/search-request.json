@@ -1,0 +1,12 @@
+{
+  "query": "himalayas",
+  "provider_ids": ["open_cinema_archive"],
+  "content_types": ["video"],
+  "genres": ["documentary"],
+  "languages": ["en", "hi"],
+  "qualities": ["1080p"],
+  "page": 1,
+  "page_size": 20,
+  "mode": "progressive",
+  "timeout_ms": 15000
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/taxonomy/taxonomy-entry.schema.json",
+  "title": "UMS Taxonomy Entry",
+  "description": "A controlled vocabulary entry separating stable machine ID from localized display labels.",
+  "type": "object",
+  "required": ["id", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Default human-readable display label (usually English)."
+    },
+    "localized_labels": {
+      "$ref": "../common/primitives.schema.json#/$defs/localizedTextMap"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "parent_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+        { "type": "null" }
+      ],
+      "description": "Optional parent taxonomy entry ID for hierarchical trees."
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "uniqueItems": true
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

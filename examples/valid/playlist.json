@@ -1,0 +1,22 @@
+{
+  "id": "queue-doc-session-1",
+  "title": "Documentary Queue",
+  "source_type": "category",
+  "provider_id": "open_cinema_archive",
+  "context": {
+    "category_url": "https://archive.example.org/category/documentary",
+    "current_page": 1,
+    "has_next_page": true
+  },
+  "items": [
+    {
+      "id": "doc-earth-2026",
+      "provider_id": "open_cinema_archive",
+      "title": "Mountain Rivers of the Himalayas",
+      "detail_url": "https://archive.example.org/watch/doc-earth-2026"
+    }
+  ],
+  "current_index": 0,
+  "shuffle": false,
+  "repeat_mode": "none"
+}

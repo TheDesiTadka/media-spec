@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/catalog-page.schema.json",
+  "title": "UMS Catalog Page",
+  "description": "Paginated listing of normalized media items returned from a feed or category.",
+  "type": "object",
+  "required": ["items", "pagination"],
+  "additionalProperties": false,
+  "properties": {
+    "provider_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "category_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+        { "type": "null" }
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "../metadata/media-item.schema.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/pagination.schema.json"
+    },
+    "generated_at": {
+      "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp"
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "valid": [
+    { "file": "examples/valid/media-item.json", "schema": "metadata/media-item.schema.json" },
+    { "file": "examples/valid/category.json", "schema": "catalog/category.schema.json" },
+    { "file": "examples/valid/catalog-page.json", "schema": "catalog/catalog-page.schema.json" },
+    { "file": "examples/valid/search-request.json", "schema": "catalog/search-request.schema.json" },
+    { "file": "examples/valid/search-response.json", "schema": "catalog/search-response.schema.json" },
+    { "file": "examples/valid/provider-manifest.json", "schema": "provider/provider-manifest.schema.json" },
+    { "file": "examples/valid/configuration-manifest.json", "schema": "provider/configuration-manifest.schema.json" },
+    { "file": "examples/valid/plugin-descriptor.json", "schema": "plugin/plugin-descriptor.schema.json" },
+    { "file": "examples/valid/media-source.json", "schema": "source/media-source.schema.json" },
+    { "file": "examples/valid/playback-request.json", "schema": "playback/playback-request.schema.json" },
+    { "file": "examples/valid/download-metadata.json", "schema": "download/download-metadata.schema.json" },
+    { "file": "examples/valid/playlist.json", "schema": "playlist/playlist.schema.json" },
+    { "file": "examples/valid/error-object.json", "schema": "errors/error-object.schema.json" },
+    { "file": "examples/valid/provider-health.json", "schema": "provider/provider-health.schema.json" }
+  ],
+  "invalid": [
+    { "file": "examples/invalid/media-item-insecure-url.json", "schema": "metadata/media-item.schema.json" },
+    { "file": "examples/invalid/provider-manifest-invalid.json", "schema": "provider/provider-manifest.schema.json" },
+    { "file": "examples/invalid/configuration-manifest-invalid.json", "schema": "provider/configuration-manifest.schema.json" },
+    { "file": "examples/invalid/plugin-descriptor-invalid.json", "schema": "plugin/plugin-descriptor.schema.json" },
+    { "file": "examples/invalid/download-metadata-traversal.json", "schema": "download/download-metadata.schema.json" },
+    { "file": "examples/invalid/error-object-invalid.json", "schema": "errors/error-object.schema.json" },
+    { "file": "examples/invalid/media-source-invalid.json", "schema": "source/media-source.schema.json" },
+    { "file": "examples/invalid/search-request-invalid.json", "schema": "catalog/search-request.schema.json" }
+  ]
+}

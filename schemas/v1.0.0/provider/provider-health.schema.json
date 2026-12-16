@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/provider/provider-health.schema.json",
+  "title": "UMS Provider Health",
+  "description": "Runtime health and availability telemetry for a provider.",
+  "type": "object",
+  "required": ["provider_id", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "provider_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "enabled",
+        "disabled",
+        "degraded",
+        "unavailable",
+        "config_error",
+        "network_error",
+        "parser_error"
+      ]
+    },
+    "error_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "latency_ms": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "last_checked_at": {
+      "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp"
+    },
+    "last_error": {
+      "$ref": "../errors/error-object.schema.json"
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

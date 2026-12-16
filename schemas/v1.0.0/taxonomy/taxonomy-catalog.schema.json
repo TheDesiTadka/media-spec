@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/taxonomy/taxonomy-catalog.schema.json",
+  "title": "UMS Taxonomy Catalog",
+  "description": "Versioned collection of controlled taxonomy entries for a specific domain (genre, language, region, format, quality, content_type).",
+  "type": "object",
+  "required": ["schema_version", "taxonomy_type", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "taxonomy_type": {
+      "type": "string",
+      "enum": ["content_type", "genre", "language", "region", "media_format", "quality", "custom"]
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "default": "ums.core"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "./taxonomy-entry.schema.json"
+      }
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

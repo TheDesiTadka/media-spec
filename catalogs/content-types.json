@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "taxonomy_type": "content_type",
+  "namespace": "ums.core",
+  "entries": [
+    {
+      "id": "video",
+      "label": "Video",
+      "localized_labels": { "en": "Video", "hi": "वीडियो", "bn": "ভিডিও" },
+      "description": "Standalone short-form or clip video item.",
+      "parent_id": null,
+      "aliases": ["clip", "vod"]
+    },
+    {
+      "id": "live_stream",
+      "label": "Live Stream",
+      "localized_labels": { "en": "Live Stream", "hi": "लाइव स्ट्रीम", "bn": "লাইভ স্ট্রিম" },
+      "description": "Continuous or scheduled live broadcast stream.",
+      "parent_id": null,
+      "aliases": ["live", "channel"]
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "localized_labels": { "en": "Audio", "hi": "ऑडियो", "bn": "অডিও" },
+      "description": "Audio-only track or music stream.",
+      "parent_id": null,
+      "aliases": ["music", "track"]
+    },
+    {
+      "id": "podcast",
+      "label": "Podcast",
+      "localized_labels": { "en": "Podcast", "hi": "पॉडकास्ट", "bn": "পডকাস্ট" },
+      "description": "Episodic spoken-word audio or video show.",
+      "parent_id": "audio",
+      "aliases": ["audio_show"]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/source/audio-track.schema.json",
+  "title": "UMS Audio Track",
+  "description": "Audio stream/track descriptor for multi-language or multi-channel media.",
+  "type": "object",
+  "required": ["language", "label"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "language": {
+      "$ref": "../common/identifiers.schema.json#/$defs/bcp47Language"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "codec": {
+      "type": ["string", "null"],
+      "maxLength": 32
+    },
+    "channels": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 32
+    },
+    "bitrate_bps": {
+      "type": ["integer", "null"],
+      "minimum": 1000
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

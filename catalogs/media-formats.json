@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "taxonomy_type": "media_format",
+  "namespace": "ums.core",
+  "entries": [
+    {
+      "id": "hls",
+      "label": "HLS (HTTP Live Streaming)",
+      "description": "Adaptive M3U8 playlist streaming.",
+      "aliases": ["m3u8", "application/x-mpegURL", "application/vnd.apple.mpegurl"]
+    },
+    {
+      "id": "dash",
+      "label": "MPEG-DASH",
+      "description": "Dynamic Adaptive Streaming over HTTP (MPD).",
+      "aliases": ["mpd", "application/dash+xml"]
+    },
+    {
+      "id": "progressive_mp4",
+      "label": "Progressive MP4",
+      "description": "Direct HTTP progressive MP4 video file.",
+      "aliases": ["mp4", "video/mp4"]
+    },
+    {
+      "id": "webm",
+      "label": "WebM",
+      "description": "VP8/VP9/AV1 WebM container.",
+      "aliases": ["video/webm"]
+    },
+    {
+      "id": "audio",
+      "label": "Audio Stream",
+      "description": "Standalone audio stream (AAC, MP3, Opus, FLAC).",
+      "aliases": ["mp3", "aac", "opus"]
+    },
+    {
+      "id": "embedded_web",
+      "label": "Authorized Embedded Web Player",
+      "description": "Provider-authorized web player fallback when direct stream is unavailable.",
+      "aliases": ["iframe", "text/html"]
+    }
+  ]
+}

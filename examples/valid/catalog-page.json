@@ -1,0 +1,20 @@
+{
+  "provider_id": "open_cinema_archive",
+  "category_id": "documentary",
+  "items": [
+    {
+      "id": "doc-earth-2026",
+      "provider_id": "open_cinema_archive",
+      "title": "Mountain Rivers of the Himalayas",
+      "detail_url": "https://archive.example.org/watch/doc-earth-2026"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "page_size": 20,
+    "has_next_page": true,
+    "total_pages": 5,
+    "total_items": 94
+  },
+  "generated_at": "2026-12-16T07:30:00Z"
+}

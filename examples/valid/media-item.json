@@ -1,0 +1,25 @@
+{
+  "id": "doc-earth-2026",
+  "provider_id": "open_cinema_archive",
+  "content_type": "video",
+  "title": "Mountain Rivers of the Himalayas",
+  "localized_titles": {
+    "en": "Mountain Rivers of the Himalayas",
+    "hi": "हिमालय की पर्वतीय नदियाँ"
+  },
+  "description": "An open-license documentary exploring glacial watersheds.",
+  "thumbnail_url": "https://cdn.example.org/thumbs/himalayas.jpg",
+  "duration_seconds": 1840,
+  "published_at": "2026-05-10T12:00:00Z",
+  "categories": [{ "id": "documentary", "label": "Documentary" }],
+  "genres": [{ "id": "documentary", "label": "Documentary" }],
+  "tags": ["nature", "rivers"],
+  "languages": ["en", "hi"],
+  "regions": ["IN", "GLOBAL"],
+  "qualities": ["1080p", "720p"],
+  "formats": ["hls", "progressive_mp4"],
+  "detail_url": "https://archive.example.org/watch/doc-earth-2026",
+  "playback_availability": "available",
+  "download_availability": "authorized",
+  "is_category": false
+}

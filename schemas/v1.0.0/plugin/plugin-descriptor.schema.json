@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/plugin/plugin-descriptor.schema.json",
+  "title": "UMS Plugin Descriptor",
+  "description": "Sandboxed plugin manifest declaring identity, supported domains, least-privilege permissions, integrity checksums, and lifecycle hooks.",
+  "type": "object",
+  "required": ["id", "name", "version", "kind", "min_spec_version", "supported_domains", "permissions", "integrity"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["source_resolver", "provider_adapter", "subtitle_provider", "metadata_enrichment"]
+    },
+    "min_spec_version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["native", "wasm", "js_sandbox", "remote_http"],
+      "default": "native"
+    },
+    "entry_point": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "supported_domains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "network_domain_scoped",
+          "headers_custom",
+          "cache_read_write",
+          "metadata_read"
+        ]
+      }
+    },
+    "lifecycle_hooks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["on_register", "can_handle", "resolve", "on_unload"]
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "$ref": "../common/identifiers.schema.json#/$defs/sha256Hex"
+        },
+        "signature": {
+          "type": ["string", "null"],
+          "minLength": 64,
+          "maxLength": 256
+        },
+        "key_id": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        }
+      }
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "BadProviderUpper",
+  "name": "Invalid Provider ID Case & Adapter",
+  "base_url": "https://archive.example.org",
+  "adapter": "unknown_adapter",
+  "capabilities": {
+    "operations": []
+  }
+}

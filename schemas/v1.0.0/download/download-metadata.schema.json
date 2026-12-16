@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/download/download-metadata.schema.json",
+  "title": "UMS Download Metadata",
+  "description": "Authorized offline download state, progress, and sanitized target metadata.",
+  "type": "object",
+  "required": ["id", "content_id", "provider_id", "title", "sanitized_filename", "media_url", "download_type", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "content_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "provider_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "sanitized_filename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+    },
+    "thumbnail_url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "const": "" }
+      ],
+      "default": ""
+    },
+    "media_url": {
+      "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl"
+    },
+    "download_type": {
+      "type": "string",
+      "enum": ["direct_http", "hls_offline", "dash_offline"]
+    },
+    "mime_type": {
+      "type": "string",
+      "default": "video/mp4"
+    },
+    "headers_required": {
+      "$ref": "../common/primitives.schema.json#/$defs/httpHeaders"
+    },
+    "total_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "downloaded_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "progress_percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0
+    },
+    "speed_bytes_per_sec": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "eta_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "downloading", "paused", "retrying", "completed", "failed", "cancelled", "deleted"]
+    },
+    "wifi_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "created_at": {
+      "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp"
+    },
+    "completed_at": {
+      "oneOf": [
+        { "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp" },
+        { "type": "null" }
+      ]
+    },
+    "error": {
+      "oneOf": [
+        { "$ref": "../errors/error-object.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

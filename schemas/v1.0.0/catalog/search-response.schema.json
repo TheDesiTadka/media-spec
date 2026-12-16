@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/search-response.schema.json",
+  "title": "UMS Search Response",
+  "description": "Search result or progressive search event emitted per-provider or as a completed batch.",
+  "type": "object",
+  "required": ["mode", "event_type"],
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["progressive", "batch"]
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["provider_result", "provider_error", "progress", "completed"]
+    },
+    "provider_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/providerId" },
+        { "type": "null" }
+      ]
+    },
+    "provider_name": {
+      "type": ["string", "null"],
+      "maxLength": 120
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "../metadata/media-item.schema.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/pagination.schema.json"
+    },
+    "progress": {
+      "type": "object",
+      "required": ["completed_providers", "total_providers"],
+      "additionalProperties": false,
+      "properties": {
+        "completed_providers": { "type": "integer", "minimum": 0 },
+        "total_providers": { "type": "integer", "minimum": 0 },
+        "total_items_found": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "error": {
+      "$ref": "../errors/error-object.schema.json"
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

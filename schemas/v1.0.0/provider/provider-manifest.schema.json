@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/provider/provider-manifest.schema.json",
+  "title": "UMS Provider Manifest",
+  "description": "Declarative contract defining a lawful media provider's identity, endpoints, adapter strategy, capabilities, rate limits, and content policy.",
+  "type": "object",
+  "required": ["id", "name", "base_url", "adapter", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "base_url": {
+      "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl"
+    },
+    "mirror_domains": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl"
+      },
+      "uniqueItems": true
+    },
+    "adapter": {
+      "type": "string",
+      "enum": ["json_api", "wordpress_rest", "rss", "html_selector", "embedded_player", "plugin"]
+    },
+    "plugin_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+        { "type": "null" }
+      ]
+    },
+    "capabilities": {
+      "$ref": "./provider-capabilities.schema.json"
+    },
+    "icon_url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "type": "null" }
+      ]
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "maxLength": 1000
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home": { "type": "string", "default": "/" },
+        "search": { "type": "string", "default": "/search?q={query}&page={page}" },
+        "page": { "type": "string", "default": "/page/{page}/" },
+        "categories": { "type": ["string", "null"] },
+        "category_page": { "type": ["string", "null"] }
+      }
+    },
+    "api_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "posts_endpoint": { "type": "string" },
+        "search_endpoint": { "type": "string" },
+        "categories_endpoint": { "type": ["string", "null"] },
+        "details_endpoint": { "type": ["string", "null"] },
+        "sources_endpoint": { "type": ["string", "null"] },
+        "custom_headers": {
+          "$ref": "../common/primitives.schema.json#/$defs/httpHeaders"
+        }
+      }
+    },
+    "selectors": {
+      "type": "object",
+      "description": "Declarative CSS selectors for authorized structured HTML feeds. Executable script patterns are forbidden.",
+      "additionalProperties": false,
+      "properties": {
+        "item": { "type": "string", "maxLength": 300 },
+        "title": { "type": "string", "maxLength": 300 },
+        "thumbnail": { "type": "string", "maxLength": 300 },
+        "thumbnail_attr": { "type": "string", "maxLength": 64, "default": "src" },
+        "detail_url": { "type": "string", "maxLength": 300 },
+        "duration": { "type": ["string", "null"], "maxLength": 300 },
+        "detail_title": { "type": "string", "maxLength": 300 },
+        "detail_description": { "type": ["string", "null"], "maxLength": 300 },
+        "detail_thumbnail": { "type": ["string", "null"], "maxLength": 300 },
+        "player": { "type": ["string", "null"], "maxLength": 300 },
+        "video_source": { "type": ["string", "null"], "maxLength": 300 },
+        "video_source_attr": { "type": "string", "maxLength": 64, "default": "src" },
+        "related_items": { "type": ["string", "null"], "maxLength": 300 }
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requests_per_minute": { "type": "integer", "minimum": 1, "maximum": 6000 },
+        "max_concurrent_requests": { "type": "integer", "minimum": 1, "maximum": 64 }
+      }
+    },
+    "content_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rights_status": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "provider_terms_url": {
+          "oneOf": [
+            { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+            { "type": "null" }
+          ]
+        },
+        "privacy_policy_url": {
+          "oneOf": [
+            { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+            { "type": "null" }
+          ]
+        },
+        "disclaimer": { "type": ["string", "null"], "maxLength": 1000 }
+      }
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

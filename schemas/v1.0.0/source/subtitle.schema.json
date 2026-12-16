@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/source/subtitle.schema.json",
+  "title": "UMS Subtitle Track",
+  "description": "External or sidecar subtitle/caption track descriptor.",
+  "type": "object",
+  "required": ["url", "language", "format"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "url": {
+      "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl"
+    },
+    "language": {
+      "$ref": "../common/identifiers.schema.json#/$defs/bcp47Language"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "format": {
+      "type": "string",
+      "enum": ["vtt", "srt", "ass", "ssa", "ttml"]
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_forced": {
+      "type": "boolean",
+      "default": false
+    },
+    "headers_required": {
+      "$ref": "../common/primitives.schema.json#/$defs/httpHeaders"
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

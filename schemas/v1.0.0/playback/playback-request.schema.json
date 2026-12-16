@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/playback/playback-request.schema.json",
+  "title": "UMS Playback Request",
+  "description": "Platform-agnostic playback session and capability negotiation request.",
+  "type": "object",
+  "required": ["media_item_id", "provider_id", "source", "client_capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "media_item_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "provider_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "source": {
+      "$ref": "../source/media-source.schema.json"
+    },
+    "client_capabilities": {
+      "type": "object",
+      "required": ["supported_types"],
+      "additionalProperties": false,
+      "properties": {
+        "supported_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["hls", "dash", "progressive_mp4", "webm", "audio", "embedded_web"]
+          }
+        },
+        "supported_drm": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["none", "widevine", "fairplay", "playready", "clearkey"]
+          }
+        },
+        "max_resolution": {
+          "type": ["string", "null"],
+          "maxLength": 32
+        }
+      }
+    },
+    "start_position_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "preferred_audio_language": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/bcp47Language" },
+        { "type": "null" }
+      ]
+    },
+    "preferred_subtitle_language": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/bcp47Language" },
+        { "type": "null" }
+      ]
+    },
+    "playback_speed": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 4.0,
+      "default": 1.0
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/metadata/media-item.schema.json",
+  "title": "UMS Media Item",
+  "description": "Canonical normalized media item contract used across feeds, search results, details, and playlists.",
+  "$ref": "#/$defs/baseMediaItem",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "baseMediaItem": {
+      "type": "object",
+      "required": ["id", "provider_id", "title", "detail_url"],
+      "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "provider_id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": ["video", "live_stream", "audio", "podcast", "category_ref"],
+      "default": "video"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "localized_titles": {
+      "$ref": "../common/primitives.schema.json#/$defs/localizedTextMap"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "maxLength": 10000
+    },
+    "thumbnail_url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "const": "" }
+      ],
+      "default": ""
+    },
+    "poster_url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "type": "null" }
+      ]
+    },
+    "duration_seconds": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "published_at": {
+      "oneOf": [
+        { "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp" },
+        { "type": "null" }
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "../taxonomy/taxonomy-ref.schema.json"
+      }
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "$ref": "../taxonomy/taxonomy-ref.schema.json"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/identifiers.schema.json#/$defs/bcp47Language"
+      },
+      "uniqueItems": true
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^([A-Z]{2}|GLOBAL)$"
+      },
+      "uniqueItems": true
+    },
+    "qualities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      },
+      "uniqueItems": true
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      },
+      "uniqueItems": true
+    },
+    "detail_url": {
+      "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl"
+    },
+    "playback_availability": {
+      "type": "string",
+      "enum": ["available", "geo_restricted", "auth_required", "unavailable"],
+      "default": "available"
+    },
+    "download_availability": {
+      "type": "string",
+      "enum": ["authorized", "restricted", "not_supported"],
+      "default": "not_supported"
+    },
+    "is_category": {
+      "type": "boolean",
+      "default": false
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+      }
+    }
+  }
+}

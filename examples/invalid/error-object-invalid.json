@@ -1,0 +1,4 @@
+{
+  "code": "MADE_UP_ERROR_CODE",
+  "message": "Unknown error code should fail enum validation."
+}

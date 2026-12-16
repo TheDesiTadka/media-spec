@@ -1,0 +1,12 @@
+{
+  "id": "bad-plugin",
+  "name": "Bad Plugin",
+  "version": "1.0.0",
+  "kind": "source_resolver",
+  "min_spec_version": "1.0.0",
+  "supported_domains": ["cdn.example.org"],
+  "permissions": ["unrestricted_root_shell"],
+  "integrity": {
+    "sha256": "short-hash"
+  }
+}

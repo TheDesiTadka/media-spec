@@ -1,0 +1,29 @@
+{
+  "id": "open_cinema_archive",
+  "name": "Open Cinema Archive",
+  "enabled": true,
+  "base_url": "https://archive.example.org",
+  "mirror_domains": ["https://mirror.archive.example.org"],
+  "adapter": "json_api",
+  "capabilities": {
+    "operations": ["home", "category", "search", "details", "stream", "download", "subtitles"],
+    "supported_content_types": ["video", "live_stream"],
+    "supported_formats": ["hls", "progressive_mp4"],
+    "auth_mode": "none",
+    "supports_progressive_search": true
+  },
+  "api_config": {
+    "posts_endpoint": "/api/v1/items",
+    "search_endpoint": "/api/v1/search?q={query}&page={page}",
+    "categories_endpoint": "/api/v1/categories"
+  },
+  "rate_limit": {
+    "requests_per_minute": 120,
+    "max_concurrent_requests": 4
+  },
+  "content_policy": {
+    "rights_status": "Creative Commons / Public Domain Partner API",
+    "provider_terms_url": "https://archive.example.org/terms",
+    "privacy_policy_url": "https://archive.example.org/privacy"
+  }
+}

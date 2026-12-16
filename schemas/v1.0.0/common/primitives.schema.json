@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/common/primitives.schema.json",
+  "title": "UMS Common Primitives",
+  "description": "Shared primitive types including ISO 8601 timestamps, localized string maps, HTTP headers, and extension bags.",
+  "$defs": {
+    "isoTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp (e.g., 2026-12-16T07:25:00Z)."
+    },
+    "localizedTextMap": {
+      "type": "object",
+      "description": "Map of BCP-47 language codes to localized UTF-8 display strings.",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      }
+    },
+    "httpHeaders": {
+      "type": "object",
+      "description": "Optional HTTP headers required when fetching a media or API resource.",
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 2048
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced vendor/client extensions (keys must start with 'x-' or reverse-domain prefix).",
+      "propertyNames": {
+        "pattern": "^(x-[a-z0-9-]+|[a-z0-9]+\\.[a-z0-9.-]+)$"
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "bad-item-http",
+  "provider_id": "open_cinema_archive",
+  "title": "Insecure HTTP Item",
+  "detail_url": "http://archive.example.org/watch/123"
+}

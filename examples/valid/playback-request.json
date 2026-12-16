@@ -1,0 +1,20 @@
+{
+  "media_item_id": "doc-earth-2026",
+  "provider_id": "open_cinema_archive",
+  "source": {
+    "url": "https://cdn.example.org/streams/himalayas/master.m3u8",
+    "type": "hls",
+    "mime_type": "application/x-mpegURL",
+    "quality": "1080p",
+    "can_play": true
+  },
+  "client_capabilities": {
+    "supported_types": ["hls", "dash", "progressive_mp4"],
+    "supported_drm": ["none", "widevine"],
+    "max_resolution": "1080p"
+  },
+  "start_position_ms": 0,
+  "preferred_audio_language": "en",
+  "preferred_subtitle_language": "en",
+  "playback_speed": 1.0
+}

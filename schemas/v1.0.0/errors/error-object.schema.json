@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/errors/error-object.schema.json",
+  "title": "UMS Error Object",
+  "description": "Structured, platform-agnostic error contract with stable machine error codes.",
+  "type": "object",
+  "required": ["code", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "NETWORK_ERROR",
+        "CONFIGURATION_ERROR",
+        "PROVIDER_UNAVAILABLE",
+        "PARSING_ERROR",
+        "PLAYBACK_ERROR",
+        "DOWNLOAD_ERROR",
+        "SECURITY_ERROR",
+        "RATE_LIMITED",
+        "AUTH_REQUIRED",
+        "NOT_FOUND",
+        "UNSUPPORTED_CAPABILITY",
+        "VALIDATION_ERROR"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "http_status": {
+      "type": ["integer", "null"],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "provider_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/providerId" },
+        { "type": "null" }
+      ]
+    },
+    "retryable": {
+      "type": "boolean",
+      "default": false
+    },
+    "retry_after_seconds": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "timestamp": {
+      "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp"
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

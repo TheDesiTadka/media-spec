@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/category.schema.json",
+  "title": "UMS Category",
+  "description": "Category descriptor supporting provider-specific navigation categories and global aggregated category groups.",
+  "type": "object",
+  "required": ["id", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "localized_names": {
+      "$ref": "../common/primitives.schema.json#/$defs/localizedTextMap"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "maxLength": 500
+    },
+    "parent_id": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+        { "type": "null" }
+      ]
+    },
+    "url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "const": "" }
+      ],
+      "default": ""
+    },
+    "icon_url": {
+      "oneOf": [
+        { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+        { "type": "null" }
+      ]
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 0
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "provider_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/identifiers.schema.json#/$defs/providerId"
+      },
+      "uniqueItems": true
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

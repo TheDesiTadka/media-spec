@@ -1,0 +1,29 @@
+{
+  "id": "src-hls-1080p",
+  "url": "https://cdn.example.org/streams/himalayas/master.m3u8",
+  "type": "hls",
+  "mime_type": "application/x-mpegURL",
+  "quality": "1080p",
+  "resolution": "1920x1080",
+  "bitrate_bps": 4500000,
+  "headers_required": {
+    "Referer": "https://archive.example.org/"
+  },
+  "expires_at": "2026-12-16T19:30:00Z",
+  "can_play": true,
+  "can_download": true,
+  "download_type": "hls_offline",
+  "download_url": "https://cdn.example.org/streams/himalayas/master.m3u8",
+  "file_extension": "mp4",
+  "audio_tracks": [
+    { "id": "aud-en", "language": "en", "label": "English (Stereo)", "codec": "aac", "channels": 2, "is_default": true },
+    { "id": "aud-hi", "language": "hi", "label": "Hindi (Stereo)", "codec": "aac", "channels": 2, "is_default": false }
+  ],
+  "subtitles": [
+    { "id": "sub-en", "url": "https://cdn.example.org/subs/himalayas-en.vtt", "language": "en", "label": "English", "format": "vtt", "is_default": true }
+  ],
+  "drm": {
+    "system": "none",
+    "license_url": null
+  }
+}

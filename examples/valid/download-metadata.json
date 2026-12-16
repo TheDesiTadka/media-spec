@@ -1,0 +1,22 @@
+{
+  "id": "dl-doc-earth-2026",
+  "content_id": "doc-earth-2026",
+  "provider_id": "open_cinema_archive",
+  "title": "Mountain Rivers of the Himalayas",
+  "sanitized_filename": "Mountain_Rivers_of_the_Himalayas_doc-earth-2026.mp4",
+  "thumbnail_url": "https://cdn.example.org/thumbs/himalayas.jpg",
+  "media_url": "https://cdn.example.org/downloads/himalayas-1080p.mp4",
+  "download_type": "direct_http",
+  "mime_type": "video/mp4",
+  "total_bytes": 524288000,
+  "downloaded_bytes": 262144000,
+  "progress_percent": 50,
+  "speed_bytes_per_sec": 5242880,
+  "eta_seconds": 50,
+  "status": "downloading",
+  "wifi_only": true,
+  "retry_count": 0,
+  "created_at": "2026-12-16T07:35:00Z",
+  "completed_at": null,
+  "error": null
+}

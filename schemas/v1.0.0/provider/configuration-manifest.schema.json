@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/provider/configuration-manifest.schema.json",
+  "title": "UMS Configuration Manifest",
+  "description": "Top-level signed or local configuration manifest bundling providers, categories, version constraints, and administrative notices.",
+  "type": "object",
+  "required": ["schema_version", "config_version", "generated_at", "providers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "config_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing revision counter for anti-rollback enforcement."
+    },
+    "generated_at": {
+      "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp"
+    },
+    "expires_at": {
+      "oneOf": [
+        { "$ref": "../common/primitives.schema.json#/$defs/isoTimestamp" },
+        { "type": "null" }
+      ]
+    },
+    "minimum_client_version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "recommended_client_version": {
+      "$ref": "../common/identifiers.schema.json#/$defs/semver"
+    },
+    "force_update": {
+      "type": "boolean",
+      "default": false
+    },
+    "maintenance_mode": {
+      "type": "boolean",
+      "default": false
+    },
+    "admin_notice": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["id", "title", "message"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "../common/identifiers.schema.json#/$defs/canonicalId" },
+            "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "date": { "type": ["string", "null"] },
+            "action_text": { "type": ["string", "null"], "maxLength": 64 },
+            "action_url": {
+              "oneOf": [
+                { "$ref": "../common/identifiers.schema.json#/$defs/httpsUrl" },
+                { "type": "null" }
+              ]
+            },
+            "dismissible": { "type": "boolean", "default": true },
+            "show_once": { "type": "boolean", "default": true },
+            "enabled": { "type": "boolean", "default": true }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "../catalog/category.schema.json"
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "./provider-manifest.schema.json"
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["algorithm", "key_id", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["ed25519"] },
+        "key_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "value": { "type": "string", "minLength": 64, "maxLength": 256 }
+      }
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

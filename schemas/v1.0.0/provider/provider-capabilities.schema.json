@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ums.example.org/schemas/v1.0.0/provider/provider-capabilities.schema.json",
+  "title": "UMS Provider Capabilities",
+  "description": "Capability flags and rate/auth declarations supported by a provider.",
+  "type": "object",
+  "required": ["operations"],
+  "additionalProperties": false,
+  "properties": {
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "home",
+          "category",
+          "search",
+          "details",
+          "stream",
+          "download",
+          "related",
+          "subtitles"
+        ]
+      }
+    },
+    "supported_content_types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["video", "live_stream", "audio", "podcast"]
+      }
+    },
+    "supported_formats": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["hls", "dash", "progressive_mp4", "webm", "audio", "embedded_web"]
+      }
+    },
+    "auth_mode": {
+      "type": "string",
+      "enum": ["none", "api_key", "bearer_token", "oauth2", "session_cookie"],
+      "default": "none"
+    },
+    "supports_progressive_search": {
+      "type": "boolean",
+      "default": true
+    },
+    "extensions": {
+      "$ref": "../common/primitives.schema.json#/$defs/extensions"
+    }
+  }
+}

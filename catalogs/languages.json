@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "taxonomy_type": "language",
+  "namespace": "ums.core",
+  "entries": [
+    { "id": "en", "label": "English", "localized_labels": { "en": "English", "hi": "अंग्रेज़ी" }, "aliases": ["eng"] },
+    { "id": "hi", "label": "Hindi", "localized_labels": { "en": "Hindi", "hi": "हिन्दी" }, "aliases": ["hin"] },
+    { "id": "bn", "label": "Bengali", "localized_labels": { "en": "Bengali", "bn": "বাংলা" }, "aliases": ["ben"] },
+    { "id": "ta", "label": "Tamil", "localized_labels": { "en": "Tamil", "ta": "தமிழ்" }, "aliases": ["tam"] },
+    { "id": "te", "label": "Telugu", "localized_labels": { "en": "Telugu", "te": "తెలుగు" }, "aliases": ["tel"] },
+    { "id": "es", "label": "Spanish", "localized_labels": { "en": "Spanish", "es": "Español" }, "aliases": ["spa"] },
+    { "id": "fr", "label": "French", "localized_labels": { "en": "French", "fr": "Français" }, "aliases": ["fra"] },
+    { "id": "ja", "label": "Japanese", "localized_labels": { "en": "Japanese", "ja": "日本語" }, "aliases": ["jpn"] },
+    { "id": "ko", "label": "Korean", "localized_labels": { "en": "Korean", "ko": "한국어" }, "aliases": ["kor"] },
+    { "id": "und", "label": "Undetermined", "localized_labels": { "en": "Undetermined" }, "aliases": ["default"] }
+  ]
+}

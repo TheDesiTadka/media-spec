@@ -1,0 +1,9 @@
+{
+  "code": "RATE_LIMITED",
+  "message": "Provider rate limit exceeded; retry after 30 seconds.",
+  "http_status": 429,
+  "provider_id": "open_cinema_archive",
+  "retryable": true,
+  "retry_after_seconds": 30,
+  "timestamp": "2026-12-16T07:40:00Z"
+}

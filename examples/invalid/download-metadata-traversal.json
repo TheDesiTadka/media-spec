@@ -1,0 +1,10 @@
+{
+  "id": "dl-traversal",
+  "content_id": "doc-earth-2026",
+  "provider_id": "open_cinema_archive",
+  "title": "Bad Filename",
+  "sanitized_filename": "../../etc/passwd",
+  "media_url": "https://cdn.example.org/video.mp4",
+  "download_type": "direct_http",
+  "status": "queued"
+}

@@ -1,0 +1,19 @@
+{
+  "mode": "progressive",
+  "event_type": "provider_result",
+  "provider_id": "open_cinema_archive",
+  "provider_name": "Open Cinema Archive",
+  "items": [
+    {
+      "id": "doc-earth-2026",
+      "provider_id": "open_cinema_archive",
+      "title": "Mountain Rivers of the Himalayas",
+      "detail_url": "https://archive.example.org/watch/doc-earth-2026"
+    }
+  ],
+  "progress": {
+    "completed_providers": 1,
+    "total_providers": 4,
+    "total_items_found": 1
+  }
+}
