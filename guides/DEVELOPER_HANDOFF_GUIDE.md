@@ -44,6 +44,8 @@ Your application should implement 5 cleanly separated layers:
 
 ### Step 1: Fetch, Verify & Cache the GitHub Configuration Manifest
 
+Your app MUST treat the remote GitHub JSON configuration as the **single source of truth** for tabs, providers, endpoints, selectors, and maintenance/update notices — so you can add, disable, or fix providers from GitHub without rebuilding the app.
+
 1. **Fetch** your hosted `configuration-manifest.json` from GitHub Raw / Releases (e.g., `https://raw.githubusercontent.com/<org>/<repo>/main/config/configuration-manifest.json`).
 2. **Validate Structure** against [configuration-manifest.schema.json](../schemas/v1.0.0/provider/configuration-manifest.schema.json).
 3. **Verify Signature (Recommended for Production)**:
@@ -55,6 +57,16 @@ Your application should implement 5 cleanly separated layers:
    - Handle `maintenance_mode` and optional `admin_notice` (respecting `dismissible` and `show_once`).
 5. **Atomic Cache & Rollback**:
    Write the verified config to a temporary file first, then atomically replace `current_config.json` while keeping `last_known_good_config.json` for automatic fallback if a future sync fails.
+
+#### Dynamic Tabs & Category-to-Provider Mapping
+
+Do **not** hardcode dashboard tabs or site lists in app code. Read `manifest.categories` (sorted by `sort_order`, filtered by `enabled == true`) directly from the GitHub config:
+
+- If `category.provider_ids` is non-empty (e.g., `desi_panu`, `english_panu`, `tube_site`, `premium_content`), that tab loads and aggregates **only** the enabled providers matching those IDs.
+- If `category.id == "all"` (or `provider_ids` is empty), load all enabled providers.
+- If `category.id == "downloadable"`, filter items where `download_availability == "authorized"`.
+
+See the complete multi-tab manifest template at [examples/valid/tabbed-configuration-manifest.json](../examples/valid/tabbed-configuration-manifest.json) (includes `all`, `desi_panu`, `english_panu`, `tube_site`, `premium_content`, and `downloadable` tabs plus `html_selector`, `json_api`, and `rss` provider configs).
 
 #### Minimal Valid `ConfigurationManifest` Example
 ```json

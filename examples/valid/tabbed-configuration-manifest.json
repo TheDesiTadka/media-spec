@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "config_version": 1,
+  "generated_at": "2026-12-16T08:00:00Z",
+  "expires_at": "2027-12-16T08:00:00Z",
+  "minimum_client_version": "1.0.0",
+  "recommended_client_version": "1.0.0",
+  "force_update": false,
+  "maintenance_mode": false,
+  "admin_notice": {
+    "id": "notice-welcome-v1",
+    "title": "Welcome",
+    "message": "Configuration synced from GitHub.",
+    "dismissible": true,
+    "show_once": true,
+    "enabled": true
+  },
+  "categories": [
+    {
+      "id": "all",
+      "name": "All",
+      "description": "All enabled providers combined",
+      "sort_order": 0,
+      "enabled": true,
+      "provider_ids": []
+    },
+    {
+      "id": "desi_panu",
+      "name": "Desi Panu",
+      "description": "Regional curated portal group",
+      "sort_order": 1,
+      "enabled": true,
+      "provider_ids": ["sample_html_provider"]
+    },
+    {
+      "id": "english_panu",
+      "name": "English Panu",
+      "description": "International curated portal group",
+      "sort_order": 2,
+      "enabled": true,
+      "provider_ids": ["sample_json_provider"]
+    },
+    {
+      "id": "tube_site",
+      "name": "Tube Site",
+      "description": "Large multi-channel video portals",
+      "sort_order": 3,
+      "enabled": true,
+      "provider_ids": ["sample_rss_provider"]
+    },
+    {
+      "id": "premium_content",
+      "name": "Premium Content",
+      "description": "Authorized high-bitrate preview and partner portals",
+      "sort_order": 4,
+      "enabled": true,
+      "provider_ids": ["sample_json_provider", "sample_html_provider"]
+    },
+    {
+      "id": "downloadable",
+      "name": "Downloadable",
+      "description": "Filter view for providers supporting authorized offline downloads",
+      "sort_order": 5,
+      "enabled": true,
+      "provider_ids": []
+    }
+  ],
+  "providers": [
+    {
+      "id": "sample_html_provider",
+      "name": "Sample HTML Provider",
+      "enabled": true,
+      "base_url": "https://portal-a.example.org",
+      "mirror_domains": ["https://mirror.portal-a.example.org"],
+      "adapter": "html_selector",
+      "capabilities": {
+        "operations": ["home", "category", "search", "details", "stream", "download", "related"],
+        "supported_content_types": ["video"],
+        "supported_formats": ["hls", "progressive_mp4"],
+        "auth_mode": "none",
+        "supports_progressive_search": true
+      },
+      "navigation": {
+        "home": "/",
+        "search": "/?s={query}",
+        "page": "/page/{page}/",
+        "categories": "/categories/",
+        "category_page": "/category/{category}/page/{page}/"
+      },
+      "selectors": {
+        "item": "article.video-card",
+        "title": "h2.title a",
+        "thumbnail": "img.thumb",
+        "thumbnail_attr": "data-src",
+        "detail_url": "a.card-link",
+        "duration": "span.duration",
+        "detail_title": "h1.video-title",
+        "detail_description": "div.video-description",
+        "detail_thumbnail": "meta[property='og:image']",
+        "player": "video, iframe.player",
+        "video_source": "video source[src]",
+        "video_source_attr": "src",
+        "related_items": "section.related article.video-card"
+      },
+      "rate_limit": {
+        "requests_per_minute": 60,
+        "max_concurrent_requests": 4
+      },
+      "content_policy": {
+        "rights_status": "Partner-authorized public catalog",
+        "provider_terms_url": "https://portal-a.example.org/terms",
+        "privacy_policy_url": "https://portal-a.example.org/privacy"
+      }
+    },
+    {
+      "id": "sample_json_provider",
+      "name": "Sample JSON API Provider",
+      "enabled": true,
+      "base_url": "https://api.portal-b.example.org",
+      "adapter": "json_api",
+      "capabilities": {
+        "operations": ["home", "category", "search", "details", "stream", "download"],
+        "supported_content_types": ["video", "live_stream"],
+        "supported_formats": ["hls", "dash", "progressive_mp4"],
+        "auth_mode": "none",
+        "supports_progressive_search": true
+      },
+      "api_config": {
+        "posts_endpoint": "/api/v1/videos?page={page}",
+        "search_endpoint": "/api/v1/search?q={query}&page={page}",
+        "categories_endpoint": "/api/v1/categories",
+        "details_endpoint": "/api/v1/videos/{id}",
+        "sources_endpoint": "/api/v1/videos/{id}/sources"
+      },
+      "rate_limit": {
+        "requests_per_minute": 120,
+        "max_concurrent_requests": 6
+      },
+      "content_policy": {
+        "rights_status": "Official Partner JSON API",
+        "provider_terms_url": "https://api.portal-b.example.org/terms",
+        "privacy_policy_url": "https://api.portal-b.example.org/privacy"
+      }
+    },
+    {
+      "id": "sample_rss_provider",
+      "name": "Sample RSS Feed Provider",
+      "enabled": true,
+      "base_url": "https://feeds.portal-c.example.org",
+      "adapter": "rss",
+      "capabilities": {
+        "operations": ["home", "search", "details", "stream"],
+        "supported_content_types": ["video", "podcast"],
+        "supported_formats": ["progressive_mp4", "audio"],
+        "auth_mode": "none",
+        "supports_progressive_search": true
+      },
+      "navigation": {
+        "home": "/feed/",
+        "search": "/feed/?s={query}&paged={page}",
+        "page": "/feed/?paged={page}"
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@
     { "file": "examples/valid/search-response.json", "schema": "catalog/search-response.schema.json" },
     { "file": "examples/valid/provider-manifest.json", "schema": "provider/provider-manifest.schema.json" },
     { "file": "examples/valid/configuration-manifest.json", "schema": "provider/configuration-manifest.schema.json" },
+    { "file": "examples/valid/tabbed-configuration-manifest.json", "schema": "provider/configuration-manifest.schema.json" },
     { "file": "examples/valid/plugin-descriptor.json", "schema": "plugin/plugin-descriptor.schema.json" },
     { "file": "examples/valid/media-source.json", "schema": "source/media-source.schema.json" },
     { "file": "examples/valid/playback-request.json", "schema": "playback/playback-request.schema.json" },
