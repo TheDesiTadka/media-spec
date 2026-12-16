@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/errors/error-object.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/errors/error-object.schema.json",
   "title": "UMS Error Object",
   "description": "Structured, platform-agnostic error contract with stable machine error codes.",
   "type": "object",

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from referencing import Registry, Resource
 
 
@@ -30,7 +30,7 @@ def validate_fixture(fixture_path: Path, schema_rel: str, registry: Registry) ->
     schema_path = (SCHEMA_ROOT / schema_rel).resolve()
     schema_data = json.loads(schema_path.read_text(encoding="utf-8"))
     schema_data["$id"] = schema_path.as_uri()
-    validator = Draft202012Validator(schema_data, registry=registry)
+    validator = Draft202012Validator(schema_data, registry=registry, format_checker=FormatChecker())
     instance = json.loads(fixture_path.read_text(encoding="utf-8"))
     validator.validate(instance)
 

@@ -4,7 +4,7 @@
 | :--- | :--- | :--- | :--- |
 | Media Item (`VideoItem` -> `MediaItem`) | **Verified** | `core-model/.../VideoItem.kt:41-61` | **Standardized** (`media-item.schema.json`) |
 | Movie Metadata (`release_year`, `cast`, `directors`) | **Partial** (only `metadata` map) | `core-model/.../VideoItem.kt:54` | **Proposed** (`movie.schema.json`) |
-| Series / Season / Episode | **Verified** | `core-model/.../VideoItem.kt:21-38, 56-57` | **Standardized** (`series`, `season`, `episode`) |
+| Series / Season / Episode | **Verified** | `core-model/.../VideoItem.kt:21-38, 56-57` | **Excluded in v1.0.0** (removed per repository scope; proposed for optional extension) |
 | Categories & Taxonomy Separation | **Partial** (hardcoded IDs in code) | `core-model/.../ContentCategoryDefinition.kt:16-95` | **Proposed** (`taxonomy/*.schema.json`, `catalogs/*.json`) |
 | Paginated Catalog Feeds | **Verified** | `core-model/.../VideoItem.kt:64-69` | **Standardized** (`catalog-page.schema.json`) |
 | Progressive Parallel Search | **Verified** | `provider-engine/.../ProviderEngine.kt:146-226` | **Standardized** (`search-request/response`) |

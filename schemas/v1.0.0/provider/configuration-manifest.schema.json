@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/provider/configuration-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/provider/configuration-manifest.schema.json",
   "title": "UMS Configuration Manifest",
   "description": "Top-level signed or local configuration manifest bundling providers, categories, version constraints, and administrative notices.",
   "type": "object",

@@ -6,6 +6,8 @@
     { "file": "examples/valid/search-request.json", "schema": "catalog/search-request.schema.json" },
     { "file": "examples/valid/search-response.json", "schema": "catalog/search-response.schema.json" },
     { "file": "examples/valid/provider-manifest.json", "schema": "provider/provider-manifest.schema.json" },
+    { "file": "examples/valid/provider-capabilities.json", "schema": "provider/provider-capabilities.schema.json" },
+    { "file": "examples/valid/subtitle.json", "schema": "source/subtitle.schema.json" },
     { "file": "examples/valid/configuration-manifest.json", "schema": "provider/configuration-manifest.schema.json" },
     { "file": "examples/valid/tabbed-configuration-manifest.json", "schema": "provider/configuration-manifest.schema.json" },
     { "file": "examples/valid/plugin-descriptor.json", "schema": "plugin/plugin-descriptor.schema.json" },
@@ -24,6 +26,10 @@
     { "file": "examples/invalid/download-metadata-traversal.json", "schema": "download/download-metadata.schema.json" },
     { "file": "examples/invalid/error-object-invalid.json", "schema": "errors/error-object.schema.json" },
     { "file": "examples/invalid/media-source-invalid.json", "schema": "source/media-source.schema.json" },
-    { "file": "examples/invalid/search-request-invalid.json", "schema": "catalog/search-request.schema.json" }
+    { "file": "examples/invalid/search-request-invalid.json", "schema": "catalog/search-request.schema.json" },
+    { "file": "examples/invalid/media-item-invalid-timestamp.json", "schema": "metadata/media-item.schema.json" },
+    { "file": "examples/invalid/playback-request-invalid.json", "schema": "playback/playback-request.schema.json" },
+    { "file": "examples/invalid/playlist-invalid.json", "schema": "playlist/playlist.schema.json" },
+    { "file": "examples/invalid/provider-health-invalid.json", "schema": "provider/provider-health.schema.json" }
   ]
 }

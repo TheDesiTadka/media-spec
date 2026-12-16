@@ -1,0 +1,7 @@
+{
+  "id": "bad-ts-item",
+  "provider_id": "open_cinema_archive",
+  "title": "Invalid Timestamp Item",
+  "published_at": "not-an-iso-timestamp",
+  "detail_url": "https://archive.example.org/watch/123"
+}

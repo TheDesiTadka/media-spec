@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/taxonomy/taxonomy-ref.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/taxonomy/taxonomy-ref.schema.json",
   "title": "UMS Taxonomy Reference",
   "description": "Reference to a taxonomy entry by stable machine ID with optional namespace and display label.",
   "type": "object",

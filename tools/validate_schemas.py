@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 
@@ -96,7 +96,7 @@ def validate_catalogs(schemas: Dict[Path, dict], registry: Registry, errors: Lis
     # Use file URI as base $id for offline relative $ref resolution
     local_schema = dict(catalog_schema)
     local_schema["$id"] = catalog_schema_path.resolve().as_uri()
-    validator = Draft202012Validator(local_schema, registry=registry)
+    validator = Draft202012Validator(local_schema, registry=registry, format_checker=FormatChecker())
 
     validated = 0
     for cat_path in sorted(CATALOG_ROOT.glob("*.json")):

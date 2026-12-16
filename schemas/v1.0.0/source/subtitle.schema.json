@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/source/subtitle.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/source/subtitle.schema.json",
   "title": "UMS Subtitle Track",
   "description": "External or sidecar subtitle/caption track descriptor.",
   "type": "object",

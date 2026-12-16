@@ -1,0 +1,12 @@
+{
+  "id": "sub-en-vtt",
+  "url": "https://cdn.example.org/subs/himalayas-en.vtt",
+  "language": "en",
+  "label": "English (CC)",
+  "format": "vtt",
+  "is_default": true,
+  "is_forced": false,
+  "headers_required": {
+    "Referer": "https://archive.example.org/"
+  }
+}

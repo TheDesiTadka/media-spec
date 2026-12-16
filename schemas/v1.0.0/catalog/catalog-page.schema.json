@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/catalog-page.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/catalog/catalog-page.schema.json",
   "title": "UMS Catalog Page",
   "description": "Paginated listing of normalized media items returned from a feed or category.",
   "type": "object",

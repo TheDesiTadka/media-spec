@@ -1,0 +1,7 @@
+{
+  "operations": ["home", "category", "search", "details", "stream", "download", "related", "subtitles"],
+  "supported_content_types": ["video", "live_stream", "audio", "podcast"],
+  "supported_formats": ["hls", "dash", "progressive_mp4", "audio"],
+  "auth_mode": "none",
+  "supports_progressive_search": true
+}

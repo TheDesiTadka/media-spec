@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/taxonomy/taxonomy-entry.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/taxonomy/taxonomy-entry.schema.json",
   "title": "UMS Taxonomy Entry",
   "description": "A controlled vocabulary entry separating stable machine ID from localized display labels.",
   "type": "object",

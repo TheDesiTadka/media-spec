@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/search-response.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/catalog/search-response.schema.json",
   "title": "UMS Search Response",
   "description": "Search result or progressive search event emitted per-provider or as a completed batch.",
   "type": "object",

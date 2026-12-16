@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/taxonomy/taxonomy-catalog.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/taxonomy/taxonomy-catalog.schema.json",
   "title": "UMS Taxonomy Catalog",
   "description": "Versioned collection of controlled taxonomy entries for a specific domain (content_type, language, region, media_format, quality, custom).",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/metadata/media-item.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/metadata/media-item.schema.json",
   "title": "UMS Media Item",
   "description": "Canonical normalized media item contract used across feeds, search results, details, and playlists.",
   "$ref": "#/$defs/baseMediaItem",

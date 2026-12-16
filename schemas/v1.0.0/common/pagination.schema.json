@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/common/pagination.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/common/pagination.schema.json",
   "title": "UMS Pagination",
   "description": "Normalized page-based and cursor-based pagination metadata.",
   "type": "object",

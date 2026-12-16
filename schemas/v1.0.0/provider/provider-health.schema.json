@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/provider/provider-health.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/provider/provider-health.schema.json",
   "title": "UMS Provider Health",
   "description": "Runtime health and availability telemetry for a provider.",
   "type": "object",

@@ -1,6 +1,6 @@
 # Universal Media Specification (`media-spec`)
 
-**Version:** `1.0.0` | **JSON Schema:** Draft 2020-12 | **Status:** Normative Draft
+**Version:** `1.0.0` | **JSON Schema:** Draft 2020-12 | **Status:** Normative Release (`v1.0.0`)
 
 `media-spec` is a **platform-agnostic, open-source specification** for media discovery, catalog taxonomy, search, provider manifests, plugin source resolution, playback capability negotiation, offline downloads, and structured error handling.
 

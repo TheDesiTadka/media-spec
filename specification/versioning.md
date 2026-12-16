@@ -19,6 +19,6 @@ Every `ConfigurationManifest` carries two distinct version numbers (informed by 
 
 Every schema in UMS `v1.0.0` declares:
 - `"$schema": "https://json-schema.org/draft/2020-12/schema"`
-- `"$id": "https://ums.example.org/schemas/v1.0.0/<domain>/<filename>.schema.json"`
+- `"$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/<domain>/<filename>.schema.json"`
 
 All `$ref` references between UMS schemas use relative paths (e.g., `../common/identifiers.schema.json`) so validators can resolve every schema locally without network access.

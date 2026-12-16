@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/catalog/category.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/catalog/category.schema.json",
   "title": "UMS Category",
   "description": "Category descriptor supporting provider-specific navigation categories and global aggregated category groups.",
   "type": "object",

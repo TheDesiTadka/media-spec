@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ums.example.org/schemas/v1.0.0/common/primitives.schema.json",
+  "$id": "https://raw.githubusercontent.com/TheDesiTadka/media-spec/v1.0.0/schemas/v1.0.0/common/primitives.schema.json",
   "title": "UMS Common Primitives",
   "description": "Shared primitive types including ISO 8601 timestamps, localized string maps, HTTP headers, and extension bags.",
   "$defs": {
     "isoTimestamp": {
       "type": "string",
       "format": "date-time",
-      "description": "ISO 8601 UTC timestamp (e.g., 2026-12-16T07:25:00Z)."
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 / RFC 3339 timestamp (e.g., 2026-12-16T07:25:00Z)."
     },
     "localizedTextMap": {
       "type": "object",
