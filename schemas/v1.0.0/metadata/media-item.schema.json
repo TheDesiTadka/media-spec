@@ -63,12 +63,6 @@
         "$ref": "../taxonomy/taxonomy-ref.schema.json"
       }
     },
-    "genres": {
-      "type": "array",
-      "items": {
-        "$ref": "../taxonomy/taxonomy-ref.schema.json"
-      }
-    },
     "tags": {
       "type": "array",
       "items": {

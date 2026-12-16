@@ -2,7 +2,6 @@
   "query": "himalayas",
   "provider_ids": ["open_cinema_archive"],
   "content_types": ["video"],
-  "genres": ["documentary"],
   "languages": ["en", "hi"],
   "qualities": ["1080p"],
   "page": 1,

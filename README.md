@@ -26,7 +26,7 @@ Media streaming clients, desktop apps, and web portals repeatedly reinvent the s
 media-spec/
   specification/   # Normative architecture, versioning, security model, conformance
   schemas/v1.0.0/  # Machine-validatable JSON Schema Draft 2020-12 contracts
-  catalogs/        # Reference extensible taxonomy catalogs (genres, languages, formats, etc.)
+  catalogs/        # Reference extensible taxonomy catalogs (content-types, languages, formats, etc.)
   examples/        # Positive (valid/) and negative (invalid/) JSON fixtures
   mappings/        # Conceptual type mappings (Kotlin, Dart, TypeScript, Python, Java)
   guides/          # Practical developer implementation & migration guides

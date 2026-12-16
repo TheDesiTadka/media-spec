@@ -27,13 +27,6 @@
       },
       "uniqueItems": true
     },
-    "genres": {
-      "type": "array",
-      "items": {
-        "$ref": "../common/identifiers.schema.json#/$defs/canonicalId"
-      },
-      "uniqueItems": true
-    },
     "languages": {
       "type": "array",
       "items": {

@@ -11,7 +11,6 @@ This guide is a complete technical handoff for any developer building a **mobile
   `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/schemas/v1.0.0/`
 - **Raw Taxonomy Catalogs**:
   - `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/catalogs/content-types.json`
-  - `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/catalogs/genres.json`
   - `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/catalogs/languages.json`
   - `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/catalogs/regions.json`
   - `https://raw.githubusercontent.com/TheDesiTadka/media-spec/main/catalogs/media-formats.json`

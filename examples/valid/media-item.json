@@ -12,7 +12,6 @@
   "duration_seconds": 1840,
   "published_at": "2026-05-10T12:00:00Z",
   "categories": [{ "id": "documentary", "label": "Documentary" }],
-  "genres": [{ "id": "documentary", "label": "Documentary" }],
   "tags": ["nature", "rivers"],
   "languages": ["en", "hi"],
   "regions": ["IN", "GLOBAL"],

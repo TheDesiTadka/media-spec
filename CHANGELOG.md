@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Complete JSON Schema Draft 2020-12 contract suite under `schemas/v1.0.0/` covering:
   - Common primitives, identifiers, localization, pagination, and extension namespaces
   - Catalog pages, search requests/responses, and category listings
-  - Extensible taxonomies (content types, genres, languages, regions, media formats, qualities)
+  - Extensible taxonomies (content types, languages, regions, media formats, qualities)
   - Provider manifests, capabilities, configuration, and health status
   - Plugin descriptors, permissions, and lifecycle contracts
   - Media metadata (`MediaItem` core media items)

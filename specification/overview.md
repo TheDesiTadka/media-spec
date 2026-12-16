@@ -26,7 +26,7 @@ UMS enables any client runtime (Android, iOS, Flutter, Web, Windows/Linux/macOS 
 | Domain | Schema Directory | Core Responsibility |
 | :--- | :--- | :--- |
 | **Common** | `schemas/v1.0.0/common/` | Canonical IDs, timestamps, localized strings, pagination, extension bags |
-| **Taxonomy** | `schemas/v1.0.0/taxonomy/` | Categories, genres, content types, languages, regions, formats, qualities |
+| **Taxonomy** | `schemas/v1.0.0/taxonomy/` | Categories, content types, languages, regions, formats, qualities |
 | **Catalog** | `schemas/v1.0.0/catalog/` | Category trees, paginated feeds, search requests, streaming search responses |
 | **Metadata** | `schemas/v1.0.0/metadata/` | Normalized media item metadata (`MediaItem`) |
 | **Provider** | `schemas/v1.0.0/provider/` | Provider identity, capabilities, manifest, configuration, health status |
