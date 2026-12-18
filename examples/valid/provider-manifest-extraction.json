@@ -1,0 +1,23 @@
+{
+  "id": "example_declarative_provider",
+  "name": "Example Declarative Provider",
+  "enabled": true,
+  "base_url": "https://media.example.org",
+  "adapter": "html_selector",
+  "capabilities": {
+    "operations": ["home", "category", "search", "details", "stream"],
+    "supported_content_types": ["video"],
+    "supported_formats": ["hls", "progressive_mp4"]
+  },
+  "extraction_rules": {
+    "section": "dbox",
+    "languages": ["en"],
+    "regions": ["GLOBAL"],
+    "pagination_mode": "default",
+    "category_url_template": "/category/{slug}/",
+    "ignored_paths": ["/dmca", "/tags"],
+    "regex_patterns": {
+      "video_id": "/video/([0-9]+)/"
+    }
+  }
+}

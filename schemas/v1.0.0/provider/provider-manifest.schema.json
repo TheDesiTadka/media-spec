@@ -254,6 +254,37 @@
         "preferred_format": { "type": "string", "maxLength": 16, "default": "mp4" }
       }
     },
+    "extraction_rules": {
+      "type": "object",
+      "description": "Declarative extraction, pagination, and player-strategy hints executed by generic adapters without provider-specific code.",
+      "additionalProperties": false,
+      "properties": {
+        "section": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "languages": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2, "maxLength": 16 }
+        },
+        "regions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2, "maxLength": 16 }
+        },
+        "pagination_mode": {
+          "type": "string",
+          "enum": ["default", "offset_48", "query_p", "slash_page"]
+        },
+        "category_url_template": { "type": "string", "maxLength": 500 },
+        "stream_resolver": { "type": "string", "maxLength": 64 },
+        "player_extractor": { "type": "string", "maxLength": 64 },
+        "ignored_paths": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 120 }
+        },
+        "regex_patterns": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
     "extensions": {
       "$ref": "../common/primitives.schema.json#/$defs/extensions"
     }
