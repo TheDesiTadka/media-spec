@@ -282,7 +282,39 @@
         "regex_patterns": {
           "type": "object",
           "additionalProperties": { "type": "string", "maxLength": 500 }
-        }
+        },
+        "cf_challenge": { "type": "boolean", "default": false },
+        "age_gate_cookie": { "type": ["string", "null"], "maxLength": 300 },
+        "stream_headers": {
+          "$ref": "../common/primitives.schema.json#/$defs/httpHeaders"
+        },
+        "exclude_selectors": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 200 }
+        },
+        "title_regex_remove": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 200 }
+        },
+        "slug_fallback": { "type": "boolean", "default": true },
+        "require_thumbnail": { "type": "boolean", "default": true }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "Live verification status and automated QA expectations.",
+      "additionalProperties": false,
+      "properties": {
+        "verified_status": {
+          "type": "string",
+          "enum": ["WORKING", "PARTIAL", "CF_CHALLENGE", "GEO_BLOCKED", "TLS_ERROR", "UNREACHABLE", "UNVERIFIED"]
+        },
+        "last_verified_at": { "type": "string", "maxLength": 32 },
+        "min_home_items": { "type": "integer", "minimum": 0 },
+        "min_categories": { "type": "integer", "minimum": 0 },
+        "expect_thumbnails": { "type": "boolean" },
+        "expect_playable_stream": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 }
       }
     },
     "extensions": {
